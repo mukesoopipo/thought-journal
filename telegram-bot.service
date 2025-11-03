@@ -1,0 +1,29 @@
+[Unit]
+Description=Telegram Video Downloader Bot
+Documentation=https://github.com/your-username/video-bot
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/video-bot
+ExecStart=/home/ubuntu/video-bot/venv/bin/python telegram_video_downloader_bot.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=telegram-bot
+
+# Environment variables
+Environment=BOT_TOKEN=YOUR_BOT_TOKEN_HERE
+Environment=MAX_FILE_SIZE=52428800
+
+# Security settings
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/tmp
+
+[Install]
+WantedBy=multi-user.target
